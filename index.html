@@ -110,17 +110,14 @@ h2{font-size:clamp(52px,13vw,96px);margin-bottom:12px}
 <div class="destaques"><figure class="reveal"><img src="img/cam-vermelha.webp" alt="Oversized assinatura" width="900" height="1116" loading="lazy" decoding="async"><figcaption><h3>Oversized assinatura</h3><p>Camiseta oversized com a assinatura Novischi no peito.</p><a class="link" href="https://wa.me/5519997011227?text=Ol%C3%A1%21%20Vi%20no%20site%20a%20cole%C3%A7%C3%A3o%20autoral%20Novischi%20e%20quero%20saber%20sobre%3A%20Oversized%20assinatura.%0Ahttps%3A//16-09-06.github.io/Novischi/p/cam-vermelha.html" target="_blank" rel="noopener">Quero este →</a></figcaption></figure><figure class="reveal"><img src="img/nvc-detalhe.webp" alt="Linha NVC" width="900" height="892" loading="lazy" decoding="async"><figcaption><h3>Linha NVC</h3><p>O monograma NVC em estampa de destaque.</p><a class="link" href="https://wa.me/5519997011227?text=Ol%C3%A1%21%20Vi%20no%20site%20a%20cole%C3%A7%C3%A3o%20autoral%20Novischi%20e%20quero%20saber%20sobre%3A%20Linha%20NVC.%0Ahttps%3A//16-09-06.github.io/Novischi/p/nvc-detalhe.html" target="_blank" rel="noopener">Quero este →</a></figcaption></figure><figure class="reveal"><img src="img/ten-detalhe.webp" alt="Tênis Novischi" width="900" height="1017" loading="lazy" decoding="async"><figcaption><h3>Tênis Novischi</h3><p>Preto ou branco, com o nome da marca na lingueta.</p><a class="link" href="https://wa.me/5519997011227?text=Ol%C3%A1%21%20Vi%20no%20site%20a%20cole%C3%A7%C3%A3o%20autoral%20Novischi%20e%20quero%20saber%20sobre%3A%20T%C3%AAnis%20Novischi.%0Ahttps%3A//16-09-06.github.io/Novischi/p/ten-detalhe.html" target="_blank" rel="noopener">Quero este →</a></figcaption></figure></div>
 </div></section>
 <style>
-.sobre{display:grid;gap:40px}.sobre img{width:100%}
 .sobre p{color:#ddd;margin-bottom:18px;max-width:32em}
 #sobre{border-block:1px solid #242424}
-@media(min-width:800px){.sobre{grid-template-columns:1fr 1fr;align-items:center;gap:72px}}
 </style>
 <section class="bloco" id="sobre"><div class="dentro sobre">
 <div class="reveal"><h2>Sobre a loja</h2>
 <p>A Novischi é moda masculina para quem quer se vestir do próprio jeito: streetwear e casual, com coleção autoral e marcas selecionadas.</p>
 <p>O atendimento é exclusivo e próximo. Chame no WhatsApp ou venha até a loja para montar o seu look.</p>
 <a class="btn vazado" href="https://wa.me/5519997011227?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Novischi%20Store%20e%20quero%20atendimento." target="_blank" rel="noopener">Falar com a loja</a></div>
-<div class="reveal"><img src="img/cam-vinho.webp" alt="Look com camiseta vinho, bermuda cinza e tênis preto" width="880" height="1100" loading="lazy" decoding="async"></div>
 </div></section>
 <style>
 .galeria{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:0 16px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -192,7 +189,7 @@ document.querySelectorAll('.item').forEach(function(i){i.hidden=b.dataset.f!=='t
 var g=document.querySelector('.galeria');
 document.querySelectorAll('.setas button').forEach(function(b){b.onclick=function(){g.scrollBy({left:b.dataset.d*(g.firstElementChild.offsetWidth+10),behavior:'smooth'})}});
 var v=document.getElementById('ver'),vi=v.querySelector('img');
-document.querySelectorAll('.foto img,.destaques img,.galeria img,.sobre img').forEach(function(i){
+document.querySelectorAll('.foto img,.destaques img,.galeria img').forEach(function(i){
 i.classList.add('zoom');i.tabIndex=0;i.setAttribute('role','button');i.setAttribute('aria-label','Ampliar foto: '+i.alt);
 function abrir(){vi.src=i.src;vi.alt=i.alt;v.showModal()}
 i.onclick=abrir;i.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}}});
