@@ -170,6 +170,15 @@ footer p{color:var(--mudo);margin:4px 0}footer a{display:inline-block;padding:8p
 <p>Segunda a sábado, das 8h às 20h</p>
 <p>Leme/SP</p>
 </footer>
+<style>
+.zoom{cursor:zoom-in}
+#ver{margin:auto;padding:0;border:0;background:none;width:100%;height:100%;max-width:100%;max-height:100%}
+#ver[open]{display:flex;align-items:center;justify-content:center}
+#ver::backdrop{background:rgba(0,0,0,.94)}
+#ver img{width:94vw;height:84vh;height:84dvh;object-fit:contain}
+#ver button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ouro);background:#0B0B0B;color:var(--ouro);font-size:26px;cursor:pointer}
+</style>
+<dialog id="ver" aria-label="Foto ampliada"><img alt=""><button type="button" aria-label="Fechar">×</button></dialog>
 <a class="flutua" href="https://wa.me/5519997011227?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Novischi%20Store%20e%20quero%20atendimento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.100-1.35A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .8.8-2.950-.2-.31A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.12-1.460-.72-1.690-.8s-.39-.12-.560.12-.64.8-.78.970-.29.19-.54.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.16.04-.31-.02-.43s-.56-1.340-.76-1.840-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.800 2.800 0 0 0-.870 2.070c0 1.220.89 2.400 1.010 2.560.12.17 1.750 2.670 4.240 3.750 1.570.68 2.190.74 2.980.62.48-.07 1.460-.6 1.670-1.180s.21-1.070.14-1.180-.22-.16-.47-.29Z"/></svg></a>
 <script>
 var h=document.querySelector('header'),m=document.getElementById('menu');
@@ -182,6 +191,12 @@ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
 document.querySelectorAll('.item').forEach(function(i){i.hidden=b.dataset.f!=='todos'&&i.dataset.cat!==b.dataset.f})}});
 var g=document.querySelector('.galeria');
 document.querySelectorAll('.setas button').forEach(function(b){b.onclick=function(){g.scrollBy({left:b.dataset.d*(g.firstElementChild.offsetWidth+10),behavior:'smooth'})}});
+var v=document.getElementById('ver'),vi=v.querySelector('img');
+document.querySelectorAll('.foto img,.destaques img,.galeria img,.sobre img').forEach(function(i){
+i.classList.add('zoom');i.tabIndex=0;i.setAttribute('role','button');i.setAttribute('aria-label','Ampliar foto: '+i.alt);
+function abrir(){vi.src=i.src;vi.alt=i.alt;v.showModal()}
+i.onclick=abrir;i.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}}});
+v.onclick=function(){v.close()};
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('espera');o.unobserve(e.target)}})},{rootMargin:'0px 0px -40px'});
 document.querySelectorAll('.reveal').forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('espera');o.observe(e)}})}
 </script>
